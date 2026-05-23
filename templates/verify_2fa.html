@@ -1,0 +1,38 @@
+{% extends "auth_base.html" %}
+{% block title %}Two-Factor Authentication — SecureAuth{% endblock %}
+
+{% block visual_title %}One more step.{% endblock %}
+{% block visual_sub %}Enter the 6-digit code from your authenticator app to complete sign-in.{% endblock %}
+
+{% block form_content %}
+<div class="auth-card-header">
+  <h2>Verify your identity</h2>
+  <p>Open your authenticator app and enter the current code.</p>
+</div>
+
+<form method="POST" action="{{ url_for('verify_2fa') }}" novalidate>
+  {{ form.hidden_tag() }}
+
+  <div class="form-group" style="text-align:center">
+    <label class="form-label" style="text-align:left;display:block">Verification code</label>
+    <div class="otp-input-group">
+      {{ form.otp_code(id='otp_code',
+                       class='form-control' + (' is-invalid' if form.otp_code.errors else ''),
+                       placeholder='000000',
+                       inputmode='numeric',
+                       autocomplete='one-time-code',
+                       maxlength=6,
+                       autofocus=true) }}
+    </div>
+    {% for err in form.otp_code.errors %}
+      <p class="form-error">{{ err }}</p>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn-primary">Verify &amp; sign in</button>
+
+  <div class="auth-link-row" style="margin-top:1rem">
+    <a href="{{ url_for('login') }}">← Back to sign in</a>
+  </div>
+</form>
+{% endblock %}

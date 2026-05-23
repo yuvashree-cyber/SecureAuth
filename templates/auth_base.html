@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-shell">
+
+  <!-- Left: Form panel -->
+  <div class="auth-panel">
+    <div class="auth-card">
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="alerts">
+            {% for cat, msg in messages %}
+              {% set icon = '✓' if cat == 'success' else ('ℹ' if cat == 'info' else ('⚠' if cat == 'warning' else '✕')) %}
+              <div class="alert alert-{{ cat }}">
+                <span class="alert-icon">{{ icon }}</span>
+                <span>{{ msg }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      
+      {% block form_content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Right: Visual panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-inner">
+      <div class="brand-icon">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+        </svg>
+      </div>
+      <h1>{% block visual_title %}Secure by default.{% endblock %}</h1>
+      <p>{% block visual_sub %}Enterprise-grade authentication built for modern applications.{% endblock %}</p>
+      <div class="visual-features">
+        <div class="visual-feature">
+          <div class="visual-feature-dot"></div>
+          <span>Argon2 password hashing</span>
+        </div>
+        <div class="visual-feature">
+          <div class="visual-feature-dot"></div>
+          <span>Optional two-factor authentication</span>
+        </div>
+        <div class="visual-feature">
+          <div class="visual-feature-dot"></div>
+          <span>CSRF & brute-force protection</span>
+        </div>
+        <div class="visual-feature">
+          <div class="visual-feature-dot"></div>
+          <span>Secure session management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
